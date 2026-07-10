@@ -26,10 +26,4 @@ class BookSearcher:
                 print(f"📍 Helye: {doc.metadata}")
                 
             print(f"📝 Szöveg:\n{doc.page_content}\n")
-
-if __name__ == "__main__":
-    searcher = BookSearcher()
-
-    kerdes = "Statistical Learning Introduction"
-    
-    searcher.search(kerdes)
+        return results

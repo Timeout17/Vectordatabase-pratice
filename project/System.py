@@ -8,16 +8,14 @@ class SystemClass():
         self.documentum_processer = documentprocessingclass()
         self.path: Path = Path(__file__).parent.parent / "result"
 
-    def work(self, *args):
-        for file in args:
-            doc = self.documentum_processer.Processing(file)
+    def work(self, file_absolute_path: str):
+        doc = self.documentum_processer.Processing(file_absolute_path)
 
-            file_url = (self.path / file).with_suffix(".md") # itt lecseréli a pdf-et md-re
+        tiszta_filenev = Path(file_absolute_path).stem # csak a fájl nevet adj vissza, kiterjesztés nélkül
 
-            with open(file_url, mode="a", encoding="utf-8") as fajl:
-                fajl.write(doc)
-        
-if __name__ == "__main__":
-    x = SystemClass()
+        file_url = self.path / f"{tiszta_filenev}.md"
 
-    x.work("DSML.pdf")
+        with open(file_url, mode="a", encoding="utf-8") as fajl:
+            fajl.write(doc)
+
+        print(f"--> SIKER: A fájl mentve a RESULT mappába: {file_url}")
